@@ -40,8 +40,6 @@ input 1149:8257:Kensington_Slimblade_Trackball {
 
 # Colors and Appearance
 
-exec ~/.azotebg
-
 default_border pixel 1
 gaps inner 10
 for_window [title="."] {
@@ -231,22 +229,10 @@ bindsym $mod+Ctrl+r reload
 bindsym $mod+Shift+e exec swaynag -t warning -m \
 'Do you really want to quit sway?' -b 'Yes, exit sway' 'swaymsg exit'
 
-include /etc/sway/config.d/*
 include ~/.config/sway/local_config
 
-# Import environment variables
-exec systemctl --user import-environment WAYLAND_DISPLAY DISPLAY XDG_CURRENT_DESKTOP SWAYSOCK I3SOCK XCURSOR_SIZE XCURSOR_THEME
-
-exec "systemctl --user start sway-session.target&"
-exec "/usr/lib/polkit-gnome/polkit-gnome-authentication-agent-1&"
-
-exec_always "systemctl --user restart waybar.service&"
-exec_always "systemctl --user restart mako.service&"
-exec_always "sway-launcher-desktop purge&"
-
-# Gnome keyring
-exec_always dbus-update-activation-environment --all
-exec_always gnome-keyring-daemon --start --components=secrets
+# Tells uwsm sway is up; this starts graphical-session.target and its services.
+exec exec uwsm finalize
 
 # Screenshots
 bindsym $mod+Ctrl+comma exec flameshot gui

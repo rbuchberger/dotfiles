@@ -1,0 +1,6 @@
+[Desktop Entry]
+Name=Niri
+Comment=niri under uwsm. Overrides the packaged entry, whose niri-session starts its own niri.service.
+Exec=niri --session
+Type=Application
+DesktopNames=niri

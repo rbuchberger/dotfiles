@@ -1,0 +1,18 @@
+// charybdis only. Edit local.kdl##hostname.charybdis; local.kdl is a yadm alt link.
+
+input {
+    // Kensington Slimblade
+    trackball {
+        accel-profile "flat"
+        accel-speed 1.0
+    }
+}
+
+// niri guesses 1.25 for this 32" 4K screen; sway runs it at 1.
+output "DP-1" {
+    scale 1.0
+}
+
+layout {
+  default-column-width { proportion 0.33333; }
+}

@@ -1,0 +1,12 @@
+[Unit]
+Description=Turn off screens when idle (niri)
+PartOf=graphical-session.target
+After=wayland-session@niri.desktop.target
+
+[Service]
+ExecStart=/usr/bin/swayidle -w timeout 500 'niri msg action power-off-monitors'
+Restart=on-failure
+Slice=background-graphical.slice
+
+[Install]
+WantedBy=wayland-session@niri.desktop.target

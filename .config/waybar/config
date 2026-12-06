@@ -4,9 +4,11 @@
   "height": 40,
   "modules-left": [
     "sway/workspaces",
+    "niri/workspaces",
     "idle_inhibitor",
     "sway/mode",
-    "sway/window"
+    "sway/window",
+    "niri/window"
   ],
   "modules-right": [
     "custom/easyswitch",
@@ -40,6 +42,9 @@
     "tooltip": false
   },
   "sway/window": {
+    "tooltip": false
+  },
+  "niri/window": {
     "tooltip": false
   },
   "sway/mode": {

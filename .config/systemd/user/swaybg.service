@@ -1,0 +1,12 @@
+[Unit]
+Description=Wallpaper
+PartOf=graphical-session.target
+After=graphical-session.target
+
+[Service]
+ExecStart=/usr/bin/swaybg --output DP-1 --image %h/wallpapers/PJbX0MG.png --mode fill
+Restart=on-failure
+Slice=app-graphical.slice
+
+[Install]
+WantedBy=graphical-session.target

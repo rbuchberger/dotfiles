@@ -1,0 +1,12 @@
+[Unit]
+Description=Solaar Logitech device manager
+PartOf=graphical-session.target
+After=graphical-session.target
+
+[Service]
+ExecStart=/usr/bin/solaar --window=hide
+Restart=on-failure
+Slice=app-graphical.slice
+
+[Install]
+WantedBy=graphical-session.target

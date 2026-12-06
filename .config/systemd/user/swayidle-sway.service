@@ -1,0 +1,14 @@
+[Unit]
+Description=Turn off screens when idle (sway)
+PartOf=graphical-session.target
+After=wayland-session@sway.desktop.target
+
+[Service]
+ExecStart=/usr/bin/swayidle -w \
+  timeout 500 'swaymsg "output * power off"' \
+  resume 'swaymsg "output * power on"'
+Restart=on-failure
+Slice=background-graphical.slice
+
+[Install]
+WantedBy=wayland-session@sway.desktop.target
