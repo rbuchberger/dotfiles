@@ -35,7 +35,45 @@ Reset buffer | <leader>hR
 Hunk text object | ih
 
 ## Neogit
-Neogit | <leader>s
+Neogit | <leader>gs
+
+## Octo @octo @github @review
+List PRs | <leader>op
+PRs awaiting my review | <leader>os
+Start/resume review | <leader>or
+Submit review | <leader>oS
+Close review window | <leader>oc
+Octo commands | :Octo
+Add comment / review comment | <leader>oma (visual for range in review)
+Add suggestion | <leader>oms (visual for range in review)
+Reply / delete / edit history | <leader>omr / omd / ome
+Reference comment in new issue | <leader>omi
+Resolve / unresolve thread | <leader>otr / otu
+Next / prev comment | ]c / [c
+Next / prev thread (review) | ]t / [t
+Next / prev changed file | ]q / [q (]Q [Q first/last, ]u [u unviewed)
+Focus / toggle file panel | <leader>of / <leader>ob
+Toggle file viewed (marking jumps to next unviewed) | <leader>ovv
+Review commits | <leader>oC
+Submit / discard review (in review) | <leader>ovs / ovd
+Review start / resume / either (in PR) | <leader>ovs / ovr / ove
+Add / remove reviewer / approve PR | <leader>ova / ovd / ovA
+Close review tab | <C-c>
+PR checkout / diff / files / commits | <leader>oPo / oPd / oPf / oPc
+Merge / squash / rebase | <leader>oPm / oPsm / oPrm (oPq oPsq oPrq: merge queue)
+Merge PR stack | <leader>oPk
+Goto CI check / toggle checks | <leader>okg / okt
+Close / reopen / list issues | <leader>oic / oio / oil
+Create issue / discussion (repo) | <leader>oin / odn
+Goto issue | <leader>ogi
+Contributing guidelines (repo) | <leader>ogg
+Labels add / remove / create | <leader>ola / old / olc
+Assignee add / remove | <leader>oaa / oad
+Reactions (hooray heart eyes up down rocket laugh confused) | <leader>oe{p,h,e,+,-,r,l,c}
+Notification read / done / unsub | <leader>onr / ond / onu
+Reload | <leader>oR
+Open in browser | <leader>oo
+Copy URL / SHA | <leader>oy / oY
 
 ## Flash @flash @motions
 Flash jump | s

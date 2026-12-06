@@ -160,6 +160,19 @@ return {
 			})
 			vim.lsp.enable("yamlls")
 
+			-- No system ansible; reuse the ansible-core that mason's ansible-lint venv ships.
+			local ansible_bin = vim.fn.stdpath("data") .. "/mason/packages/ansible-lint/venv/bin/"
+			vim.lsp.config("ansiblels", {
+				settings = {
+					ansible = {
+						ansible = { path = ansible_bin .. "ansible" },
+						python = { interpreterPath = ansible_bin .. "python" },
+						validation = { lint = { path = ansible_bin .. "ansible-lint" } },
+					},
+				},
+			})
+			vim.lsp.enable("ansiblels")
+
 			-- vim.lsp.config("tombi", {
 			-- 	cmd = { "tombi", "lsp" },
 			-- 	filetypes = { "toml" },
