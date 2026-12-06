@@ -22,3 +22,7 @@ $env.PNPM_HOME = "/home/robert/.local/share/pnpm"
 $env.PATH = ($env.PATH | split row (char esep) | prepend $env.PNPM_HOME )
 $env.ZK_NOTEBOOK_DIR = ($nu.home-dir | path join zk)
 # pnpm end
+
+# GUI passphrase prompt for ssh when there's no terminal (e.g. agents). gcr4-ssh-askpass only
+# works when launched by gcr-ssh-agent, so use a zenity script.
+$env.SSH_ASKPASS = ($env.HOME | path join ".local/bin/ssh-askpass-zenity")
