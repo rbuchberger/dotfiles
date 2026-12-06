@@ -1,0 +1,12 @@
+/* libadwaita ignores gtk-theme, so the theme is pulled in here. This is the copy made by
+   ~/.local/bin/gtk-theme-sync, with radii halved to match niri's 6px corners. */
+@import url("file:///home/robert/.local/share/themes/Gruvbox-Yellow-Dark/gtk-4.0/gtk-dark.css");
+
+:root {
+  --window-radius: 6px;
+}
+
+/* zenity and other message dialogs */
+window.messagedialog .message-area {
+  padding: 12px 15px;
+}

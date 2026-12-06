@@ -1,10 +1,11 @@
+/* gruvbox-material, medium background, original foreground (as in neovim). 6px corners match niri. */
 * {
 	background-clip: padding-box;
-	border-radius: 10px;
+	border-radius: 6px;
 	text-shadow: none;
 	outline: none;
 	box-shadow: none;
-	color: white;
+	color: #ebdbb2;
     background: transparent;
 }
 
@@ -17,7 +18,7 @@
 #root-box {}
 
 #app-list, #search {
-	background: alpha(#04232A, 0.8);
+	background: alpha(#282828, 0.9);
 }
 
 #search {
@@ -25,11 +26,11 @@
     font-weight: 500;
     padding: 8px 11px;
     margin-bottom: 6px;
-    border: 3px solid #8000ff;
+    border: 3px solid #fabd2f;
 }
 
 .app-row {
-	border-radius: 10px;
+	border-radius: 6px;
 	/* transition: 0.2s; */
 	padding: 6px 16px 6px 0;
 	/* opacity: 0.95; */
@@ -39,7 +40,7 @@
 	padding-left: 8px;
 	padding-right: 8px;
 	opacity: 1;
-	background-color: alpha(#8000ff, 0.8);
+	background-color: alpha(#5a524c, 0.9);
 	outline: none;
 }
 

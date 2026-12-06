@@ -1,0 +1,2 @@
+[Context]
+filesystems=xdg-config/gtk-4.0:ro;/home/robert/.icons:ro;~/.icons:ro;~/.local/share/icons:ro;xdg-config/gtk-3.0:ro;~/.local/share/themes:ro;~/.themes:ro;/usr/share/icons:ro;

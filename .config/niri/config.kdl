@@ -204,9 +204,9 @@ layout {
     // Shows the windows of a tabbed column (Mod+S). Without explicit colours it
     // follows the focus ring, which is off.
     tab-indicator {
-        active-color "#d8a657"
+        active-color "#fabd2f"
         inactive-color "#45403d"
-        urgent-color "#ea6962"
+        urgent-color "#fb4934"
     }
 
     // You can also add a border. It's similar to the focus ring, but always visible.
@@ -215,11 +215,11 @@ layout {
         // If you enable the border, you probably want to disable the focus ring.
         // Colours are gruvbox-material (fg0, bg3, red); phase 3 may adjust them.
         width 1
-        active-color "#d4be98"
+        active-color "#ebdbb2"
         inactive-color "#45403d"
 
         // Color of the border around windows that request your attention.
-        urgent-color "#ea6962"
+        urgent-color "#fb4934"
 
         // Gradients can use a few different interpolation color spaces.
         // For example, this is a pastel rainbow gradient via in="oklch longer hue".
@@ -339,6 +339,16 @@ window-rule {
     blur true
     saturation 0.9
   }
+}
+
+// Lift the focused window: longer, softer shadow than the 4px default.
+window-rule {
+    match is-active=true
+
+    shadow {
+        softness 12
+        offset x=8 y=10
+    }
 }
 
 
@@ -632,7 +642,7 @@ window-rule {
     }
 
     tab-indicator {
-        active-color "#ea6962"
+        active-color "#fb4934"
         inactive-color "#cc241d"
     }
 }

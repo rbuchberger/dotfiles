@@ -1,0 +1,15 @@
+#!/bin/sh
+# Copies Gruvbox-Yellow-Dark into ~/.local/share/themes (which shadows the system copy and is
+# visible to flatpaks) with corner radii halved, to sit with niri's 6px corners.
+# Rerun after the gruvbox-gtk-theme-git package updates.
+set -eu
+source=/usr/share/themes/Gruvbox-Yellow-Dark
+target="$HOME/.local/share/themes/Gruvbox-Yellow-Dark"
+
+rm -rf "$target"
+mkdir -p "$target"
+cp -r "$source/index.theme" "$source/gtk-3.0" "$source/gtk-4.0" "$target/"
+
+# Halve px values on radius lines; 0 and pill shapes (9999px) stay as they are.
+find "$target" -name '*.css' -exec perl -pi -e \
+  '/radius/ and s/\b(\d+)px/($1 > 1 && $1 < 100) ? int($1 \/ 2 + 0.5) . "px" : "$1px"/ge' {} +

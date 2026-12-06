@@ -6,24 +6,19 @@ font=iosevka 11
 default-timeout=0
 max-history=30
 
-## Base16 Railscasts
-# Author: Ryan Bates (http://railscasts.com)
-#
-# You can use these variables anywhere in the mako configuration file.
-
-background-color=#2b2b2b
-text-color=#e6e1dc
-border-color=#6d9cbe
+# gruvbox-material, medium background, original foreground (as in neovim)
+background-color=#282828
+text-color=#ebdbb2
+border-color=#ebdbb2
+progress-color=over #45403d
+border-radius=6
 
 [urgency=low]
-background-color=#2b2b2b
-text-color=#ffc66d
-border-color=#6d9cbe
+border-color=#45403d
 
 [urgency=high]
-background-color=#2b2b2b
-text-color=#da4939
-border-color=#6d9cbe
+text-color=#fb4934
+border-color=#fb4934
 
 [category=translation]
 width=900

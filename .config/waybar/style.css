@@ -1,38 +1,10 @@
-/* dark grey               */
-/* #2b2b2b                 */
-/* #272935                 */
-
-/* blue-grey               */
-/* #3a4055                 */
-/* #5a647e                 */
-
-/* whites (dark to light)  */
-/* #d4cfc9                 */
-/* #e6e1dc                 */
-/* #f4f1ed                 */
-/* #f9f7f3                 */
-
-/* red                     */
-/* #da4939                 */
-
-/* orange                  */
-/* #cc7833                 */
-
-/* yellow                  */
-/* #ffc66d                 */
-
-/* greens (light and dark) */
-/* #a5c261                 */
-/* #519f50                 */
-
-/* light blue              */
-/* #6d9cbe                 */
-
-/* purple                  */
-/* #b6b3eb                 */
-
-/* gold/brown              */
-/* #bc9458                 */
+/* gruvbox-material, medium background, original foreground (as in neovim) */
+/* bg0    #282828   bg3    #45403d   bg5   #5a524c */
+/* fg0    #ebdbb2   grey1  #928374                  */
+/* red    #fb4934   orange #fe8019   yellow #fabd2f */
+/* green  #b8bb26   aqua   #8ec07c   blue   #83a598 */
+/* purple #d3869b   dark red #cc241d                */
+/* Corners are 6px everywhere, matching niri's geometry-corner-radius. */
 
 /* actually has pretty high specificity */
 * {
@@ -45,9 +17,8 @@
 
 /* whole bar */
 window#waybar {
-  /* background: #2b2b2b; */
   background: rgba(20,20,20,.3);
-  color: #e6e1dc;
+  color: #ebdbb2;
   padding: 0;
   margin: 0;
 }
@@ -76,22 +47,20 @@ window#waybar {
 #custom-easyswitch,
 #custom-timewarrior,
 #custom-switch-user {
-  /* color: #e6e1dc; */
-  color: rgba(230,225,220,.9);
-  /* background: #3a4055; */
-  background: rgba(58,64,85,.7);
+  color: rgba(235,219,178,.9);
+  background: rgba(69,64,61,.7);
   padding: 0 10px;
   margin: 6px 8px;
-  border-radius: 3px;
+  border-radius: 6px;
   box-shadow: 3px 3px 3px rgba(0,0,0,.8);
 }
 
 #workspaces {
-  background: #3a4055;
+  background: #45403d;
   border: 0;
   padding: 0;
   margin: 6px 5px;
-  border-radius: 3px;
+  border-radius: 6px;
   box-shadow: 4px 4px 4px rgba(0,0,0,.8);
 }
 
@@ -99,43 +68,46 @@ window#waybar {
 #workspaces button:hover {
   box-shadow: none;
   text-shadow: none;
-  background: #3a4055;
-  color: #e6e1dc;
+  background: #45403d;
+  color: #ebdbb2;
   border: 1px solid rgba(0,0,0,0);
+  border-radius: 6px;
   padding: 0 4px;
   font-family: Iosevka Aile Heavy;
 }
 
+/* sway marks the current workspace .focused, niri .active */
 #workspaces button.focused,
-#workspaces button.focused:hover {
-  background: #5a647e;
-  border: 1px solid #a5c261;
-  border-radius: 2px;
+#workspaces button.focused:hover,
+#workspaces button.active,
+#workspaces button.active:hover {
+  background: #5a524c;
+  border: 1px solid #b8bb26;
 }
 
 #workspaces button.urgent {
-  color: #cc7833;
+  color: #fe8019;
 }
 
 #battery.discharging {
-  color: #bc9458;
+  color: #fabd2f;
 }
 
 #battery.full {
-  color: #b5bd68;
+  color: #b8bb26;
 }
 
 #battery.warning:not(.charging) {
-  color: #cc6666;
+  color: #fb4934;
 }
 
 #idle_inhibitor.activated,
 #network.disconnected,
 #pulseaudio.muted,
 #mode {
-  background: #cc6666;
+  background: #cc241d;
 }
 
 #custom-timewarrior.tracking {
-  color: #a5c261;
+  color: #b8bb26;
 }
