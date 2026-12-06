@@ -103,7 +103,6 @@ for_window [app_id="^launcher$"]  {
 
 for_window [app_id="org.pulseaudio.pavucontrol"] floating enable
 
-for_window [title="Origin"] floating enable
 for_window [title="Sharing Indicator"] floating enable
 # X-plane
 for_window [title="X-System"] move window to workspace 8
