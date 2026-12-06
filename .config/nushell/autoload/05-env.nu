@@ -9,4 +9,5 @@ load-env {
 
   "AUR_PAGER": yazi,
   "MANPAGER": 'nvim +Man!',
+  "DOCKER_HOST": $"unix://($env.XDG_RUNTIME_DIR)/podman/podman.sock"
 }

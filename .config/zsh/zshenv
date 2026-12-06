@@ -72,6 +72,9 @@ export ZDOTDIR=$XDG_CONFIG_HOME/zsh
 # So rails app:update works nicely
 export THOR_MERGE="nvim -d"
 
+# podmaaaaaaaaaaan
+export DOCKER_HOST=unix://$XDG_RUNTIME_DIR/podman/podman.sock
+
 # Globbing: bash-compatible unmatched globs.
 # zsh's default `nomatch` makes an unmatched glob a fatal error, so a flag whose
 # value is a pattern -- `grep -r foo --include=*.ts` -- dies before the command
