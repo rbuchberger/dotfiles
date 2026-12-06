@@ -24,8 +24,8 @@
   bindsym $mod+comma gaps horizontal current plus 250
   bindsym $mod+period gaps horizontal current minus 250
 
-  bindsym $mod+up exec 'swaymsg "output * power on"; hampman on'
-  bindsym $mod+down exec 'swaymsg "output * power off"; hampman off'
+  bindsym $mod+up exec 'swaymsg "output * power on"'
+  bindsym $mod+down exec 'swaymsg "output * power off"'
 
 {% else %}
 
