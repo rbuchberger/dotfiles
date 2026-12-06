@@ -35,3 +35,5 @@ yadm/repo.git
 .codegraph
 
 **/.claude/.cc-writes/
+
+**/.claude/settings.local.json
