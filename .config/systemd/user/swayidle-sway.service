@@ -1,12 +1,14 @@
 [Unit]
-Description=Turn off screens when idle (sway)
+Description=Turn off screens and suspend when idle (sway)
 PartOf=graphical-session.target
 After=wayland-session@sway.desktop.target
 
 [Service]
 ExecStart=/usr/bin/swayidle -w \
   timeout 500 'swaymsg "output * power off"' \
-  resume 'swaymsg "output * power on"'
+  resume 'swaymsg "output * power on"' \
+  timeout 1200 '%h/.local/bin/idle-suspend' \
+  resume 'pkill --exact idle-suspend'
 Restart=on-failure
 Slice=background-graphical.slice
 

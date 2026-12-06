@@ -6,9 +6,11 @@
     "custom/menu",
     "sway/workspaces",
     "niri/workspaces",
-    "idle_inhibitor",
+    "group/awake",
     "sway/mode",
     "sway/window",
+    "custom/niri-close",
+    "custom/niri-maximize",
     "niri/window"
   ],
   "modules-right": [
@@ -50,11 +52,47 @@
   "sway/window": {
     "tooltip": false
   },
+  "custom/niri-close": {
+    "exec": "echo on",
+    "exec-if": "test -n \"$NIRI_SOCKET\"",
+    "interval": "once",
+    "format": "\uf00d",
+    "tooltip": false,
+    "on-click": "niri msg action close-window"
+  },
+  "custom/niri-maximize": {
+    "exec": "echo on",
+    "exec-if": "test -n \"$NIRI_SOCKET\"",
+    "interval": "once",
+    "format": "\uf065",
+    "tooltip": false,
+    "on-click": "niri msg action maximize-column"
+  },
   "niri/window": {
     "tooltip": false
   },
   "sway/mode": {
     "format": "<span>{}</span>"
+  },
+  "group/awake": {
+    "orientation": "horizontal",
+    "modules": [
+      "idle_inhibitor",
+      "custom/sleep-inhibit"
+    ]
+  },
+  "custom/sleep-inhibit": {
+    "exec": "~/.config/waybar/sleep_inhibit.sh",
+    "return-type": "json",
+    "interval": 10,
+    "signal": 9,
+    "format": "{icon}",
+    "format-icons": {
+      "activated": "\uf0f4",
+      "deactivated": "\uf186"
+    },
+    "tooltip": false,
+    "on-click": "~/.config/waybar/sleep_inhibit.sh toggle"
   },
   "idle_inhibitor": {
     "format": "{icon}",

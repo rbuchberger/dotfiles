@@ -1,0 +1,5 @@
+[Unit]
+Description=Block suspend (waybar toggle)
+
+[Service]
+ExecStart=/usr/bin/systemd-inhibit --what=sleep --who=waybar --why="Toggled on in waybar" sleep infinity

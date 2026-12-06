@@ -24,13 +24,33 @@ window#waybar {
 }
 
 #window {
-  margin: 0 30px;
+  margin: 0 30px 0 4px;
+}
+
+/* window controls, left of the niri window title */
+#custom-niri-close,
+#custom-niri-maximize {
+  color: rgba(235,219,178,.9);
+  padding: 0 4px;
+  margin: 6px 0 6px 2px;
+  border-radius: 6px;
+}
+
+#custom-niri-close {
+  margin-left: 30px;
+}
+
+#custom-niri-close:hover {
+  background: rgba(251,73,52,.7);
+}
+
+#custom-niri-maximize:hover {
+  background: rgba(69,64,61,.7);
 }
 
 /* all widgets */
 #clock,
 #custom-menu,
-#idle_inhibitor,
 #wireplumber,
 #cpu,
 #memory,
@@ -55,7 +75,8 @@ window#waybar {
   box-shadow: 3px 3px 3px rgba(0,0,0,.8);
 }
 
-#workspaces {
+#workspaces,
+#awake {
   background: #45403d;
   border: 0;
   padding: 0;
@@ -72,7 +93,8 @@ window#waybar {
   color: #ebdbb2;
   border: 1px solid rgba(0,0,0,0);
   border-radius: 6px;
-  padding: 0 4px;
+  padding: 0 7px;
+  min-width: 0;
   font-family: Iosevka Aile Heavy;
 }
 
@@ -83,6 +105,20 @@ window#waybar {
 #workspaces button.active:hover {
   background: #5a524c;
   border: 1px solid #b8bb26;
+}
+
+/* idle inhibitor and sleep lock, joined like the workspace buttons */
+#idle_inhibitor,
+#custom-sleep-inhibit {
+  color: #ebdbb2;
+  border: 1px solid rgba(0,0,0,0);
+  border-radius: 6px;
+  padding: 0 9px;
+}
+
+#idle_inhibitor.activated,
+#custom-sleep-inhibit.activated {
+  background: #cc241d;
 }
 
 #workspaces button.urgent {
@@ -101,7 +137,6 @@ window#waybar {
   color: #fb4934;
 }
 
-#idle_inhibitor.activated,
 #network.disconnected,
 #pulseaudio.muted,
 #mode {
