@@ -29,7 +29,7 @@ window#waybar {
 
 /* all widgets */
 #clock,
-#jgmenu,
+#custom-menu,
 #idle_inhibitor,
 #wireplumber,
 #cpu,
@@ -110,4 +110,9 @@ window#waybar {
 
 #custom-timewarrior.tracking {
   color: #b8bb26;
+}
+
+#custom-menu {
+  font-size: 18px;
+  color: #fabd2f;
 }

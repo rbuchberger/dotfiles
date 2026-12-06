@@ -1,0 +1,43 @@
+/* gruvbox-material, matching waybar/style.css. Corners 6px like niri. */
+window {
+  background-color: #282828;
+  color: #ebdbb2;
+  border: 1px solid #45403d;
+  border-radius: 6px;
+}
+
+list {
+  background: none;
+  border-radius: 6px;
+}
+
+entry {
+  background-color: #32302f;
+  color: #ebdbb2;
+  border: 1px solid #45403d;
+  border-radius: 6px;
+}
+
+entry:focus {
+  border-color: #b8bb26;
+}
+
+button {
+  background: none;
+  border: none;
+  border-radius: 6px;
+  color: #ebdbb2;
+}
+
+button:hover {
+  background-color: #45403d;
+}
+
+popover, popover > contents, menu {
+  background-color: #282828;
+  border-radius: 6px;
+}
+
+menuitem:hover {
+  background-color: #45403d;
+}

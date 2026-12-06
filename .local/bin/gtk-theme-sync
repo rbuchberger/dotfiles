@@ -13,3 +13,7 @@ cp -r "$source/index.theme" "$source/gtk-3.0" "$source/gtk-4.0" "$target/"
 # Halve px values on radius lines; 0 and pill shapes (9999px) stay as they are.
 find "$target" -name '*.css' -exec perl -pi -e \
   '/radius/ and s/\b(\d+)px/($1 > 1 && $1 < 100) ? int($1 \/ 2 + 0.5) . "px" : "$1px"/ge' {} +
+
+# The theme shares SCSS between GTK 3 and 4; GTK 3 doesn't know border-spacing and warns about
+# it in every app's output.
+find "$target/gtk-3.0" -name '*.css' -exec perl -ni -e 'print unless /^\s*border-spacing:/' {} +

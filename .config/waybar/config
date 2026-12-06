@@ -3,6 +3,7 @@
   "position": "bottom",
   "height": 40,
   "modules-left": [
+    "custom/menu",
     "sway/workspaces",
     "niri/workspaces",
     "idle_inhibitor",
@@ -22,6 +23,11 @@
     "clock#time",
     "tray"
   ],
+  "custom/menu": {
+    "format": "",
+    "tooltip": false,
+    "on-click": "nwg-menu -k -va bottom -ha left -term kitty -fm nemo -cmd-lock 'swaylock -f -c 282828' -cmd-logout 'uwsm stop' -cmd-restart 'systemctl reboot' -cmd-shutdown 'systemctl poweroff'"
+  },
   "sway/workspaces": {
     "disable-scroll": true
   },
