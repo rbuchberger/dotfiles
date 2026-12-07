@@ -16,7 +16,6 @@
     "niri/window"
   ],
   "modules-right": [
-    "custom/easyswitch",
     "custom/music",
     "wireplumber",
     "battery",
