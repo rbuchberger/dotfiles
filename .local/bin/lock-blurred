@@ -1,0 +1,22 @@
+#!/bin/sh
+# Lock with swaylock over a blurred screenshot of each output.
+# Extra arguments go to swaylock. Shots live in $XDG_RUNTIME_DIR (tmpfs, user-only)
+# and are deleted once swaylock has loaded them and daemonized.
+# If a screenshot fails, that output gets a plain colour; the lock itself always runs.
+
+dir=$(mktemp --directory "${XDG_RUNTIME_DIR:-/tmp}/lock-blurred.XXXXXX")
+trap 'rm --recursive --force "$dir"' EXIT
+
+set -- --daemonize --color 282828 --scaling fill "$@"
+for output in $(wlr-randr --json | jq --raw-output '.[] | select(.enabled) | .name'); do
+	if grim -o "$output" -t ppm - |
+		# Downscale, blur, upscale: much faster than a big blur at full size. Looks
+		# like crap, though.
+		# magick - -scale 10% -blur 0x3 -resize 1000% "$dir/$output.png"
+		magick - -blur 0x10 "$dir/$output.png"
+	then
+		set -- "$@" --image "$output:$dir/$output.png"
+	fi
+done
+
+swaylock "$@"

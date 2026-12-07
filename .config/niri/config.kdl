@@ -492,6 +492,7 @@ binds {
     Mod+Down  hotkey-overlay-title="Monitors off" { power-off-monitors; }
     Mod+Left  hotkey-overlay-title="Exit niri (no confirmation)" { quit skip-confirmation=true; }
     Mod+Ctrl+Left  hotkey-overlay-title="Hibernate" { spawn "systemctl" "hibernate"; }
+    Mod+Alt+L hotkey-overlay-title="Lock screen" { spawn "~/.local/bin/lock-blurred"; }
     Mod+Ctrl+Right hotkey-overlay-title="Suspend" { spawn "systemctl" "suspend"; }
     Mod+Ctrl+Down  hotkey-overlay-title="Shut down" { spawn "shutdown" "now"; }
     Mod+Ctrl+Up    hotkey-overlay-title="Reboot" { spawn "reboot"; }
