@@ -333,11 +333,11 @@ animations {
 
 window-rule {
   match is-active=false
-  opacity 0.95
+  opacity 0.93
 
   background-effect {
     blur true
-    saturation 0.9
+    xray false
   }
 }
 
@@ -443,7 +443,8 @@ binds {
 
     // Programs
     Mod+Return hotkey-overlay-title="Open a Terminal: kitty" { spawn "kitty"; }
-    Mod+D hotkey-overlay-title="Run an Application: sirula" { spawn "sirula"; }
+    Mod+D hotkey-overlay-title="Launcher" { spawn "sirula"; }
+    Mod+Ctrl+D hotkey-overlay-title="Start Menu" { spawn "nwg-menu"; }
     Mod+Apostrophe hotkey-overlay-title="Firefox" { spawn "firefox"; }
     Mod+Semicolon hotkey-overlay-title="qutebrowser" { spawn "qutebrowser"; }
 
@@ -491,9 +492,9 @@ binds {
     Mod+Up    hotkey-overlay-title="Monitors on" { power-on-monitors; }
     Mod+Down  hotkey-overlay-title="Monitors off" { power-off-monitors; }
     Mod+Left  hotkey-overlay-title="Exit niri (no confirmation)" { quit skip-confirmation=true; }
-    Mod+Ctrl+Left  hotkey-overlay-title="Hibernate" { spawn "systemctl" "hibernate"; }
+    Mod+Ctrl+Left  hotkey-overlay-title="Hibernate" { spawn "sh" "-c" "sleep 1 && systemctl hibernate"; }
     Mod+Alt+L hotkey-overlay-title="Lock screen" { spawn "~/.local/bin/lock-blurred"; }
-    Mod+Ctrl+Right hotkey-overlay-title="Suspend" { spawn "systemctl" "suspend"; }
+    Mod+Ctrl+Right hotkey-overlay-title="Suspend" { spawn "sh" "-c" "sleep 1 && systemctl suspend"; }
     Mod+Ctrl+Down  hotkey-overlay-title="Shut down" { spawn "shutdown" "now"; }
     Mod+Ctrl+Up    hotkey-overlay-title="Reboot" { spawn "reboot"; }
     Mod+BackSpace hotkey-overlay-title="Dismiss notification" { spawn "makoctl" "dismiss"; }
