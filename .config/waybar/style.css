@@ -29,7 +29,8 @@ window#waybar {
 
 /* window controls, left of the niri window title */
 #custom-niri-close,
-#custom-niri-maximize {
+#custom-niri-maximize,
+#custom-niri-center {
   color: rgba(235,219,178,.9);
   padding: 0 4px;
   margin: 6px 0 6px 2px;
@@ -44,7 +45,8 @@ window#waybar {
   background: rgba(251,73,52,.7);
 }
 
-#custom-niri-maximize:hover {
+#custom-niri-maximize:hover,
+#custom-niri-center:hover {
   background: rgba(69,64,61,.7);
 }
 
@@ -76,7 +78,8 @@ window#waybar {
 }
 
 #workspaces,
-#awake {
+#awake,
+#niri-focus {
   background: #45403d;
   border: 0;
   padding: 0;
@@ -114,6 +117,20 @@ window#waybar {
   border: 1px solid rgba(0,0,0,0);
   border-radius: 6px;
   padding: 0 9px;
+}
+
+/* focus left/right, styled like the idle inhibitor group */
+#custom-niri-left,
+#custom-niri-right {
+  color: #ebdbb2;
+  border: 1px solid rgba(0,0,0,0);
+  border-radius: 6px;
+  padding: 0 9px;
+}
+
+#custom-niri-left:hover,
+#custom-niri-right:hover {
+  background: #5a524c;
 }
 
 #idle_inhibitor.activated,

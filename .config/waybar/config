@@ -7,10 +7,12 @@
     "sway/workspaces",
     "niri/workspaces",
     "group/awake",
+    "group/niri-focus",
     "sway/mode",
     "sway/window",
     "custom/niri-close",
     "custom/niri-maximize",
+    "custom/niri-center",
     "niri/window"
   ],
   "modules-right": [
@@ -32,6 +34,9 @@
   },
   "sway/workspaces": {
     "disable-scroll": true
+  },
+  "niri/workspaces": {
+    "hide-empty": true
   },
   "custom/email": {
     "format": "{} ",
@@ -67,6 +72,37 @@
     "format": "\uf065",
     "tooltip": false,
     "on-click": "niri msg action maximize-column"
+  },
+  "custom/niri-center": {
+    "exec": "echo on",
+    "exec-if": "test -n \"$NIRI_SOCKET\"",
+    "interval": "once",
+    "format": "\uf05b",
+    "tooltip": false,
+    "on-click": "niri msg action center-column"
+  },
+  "group/niri-focus": {
+    "orientation": "horizontal",
+    "modules": [
+      "custom/niri-left",
+      "custom/niri-right"
+    ]
+  },
+  "custom/niri-left": {
+    "exec": "echo on",
+    "exec-if": "test -n \"$NIRI_SOCKET\"",
+    "interval": "once",
+    "format": "\uf053",
+    "tooltip": false,
+    "on-click": "niri msg action focus-column-left"
+  },
+  "custom/niri-right": {
+    "exec": "echo on",
+    "exec-if": "test -n \"$NIRI_SOCKET\"",
+    "interval": "once",
+    "format": "\uf054",
+    "tooltip": false,
+    "on-click": "niri msg action focus-column-right"
   },
   "niri/window": {
     "tooltip": false
