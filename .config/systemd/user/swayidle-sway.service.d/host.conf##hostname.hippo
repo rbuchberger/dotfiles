@@ -1,0 +1,11 @@
+# hippo only (yadm alt). Hibernate instead of suspend (suspend drains the battery),
+# and lock before sleeping. Matches swayidle-niri.service.d.
+[Service]
+ExecStart=
+ExecStart=/usr/bin/swayidle -w \
+  timeout 500 'swaymsg "output * power off"' \
+  resume 'swaymsg "output * power on"' \
+  timeout 1200 '%h/.local/bin/idle-suspend hibernate' \
+  resume 'pkill --exact idle-suspend' \
+  before-sleep '%h/.local/bin/lock-blurred' \
+  lock '%h/.local/bin/lock-blurred'

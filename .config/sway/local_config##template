@@ -63,16 +63,6 @@
   bindsym $mod+comma gaps horizontal current plus 100
   bindsym $mod+period gaps horizontal current minus 100
 
-  exec_always killall swayidle
-  exec_always /usr/bin/swayidle                    \
-    timeout 300 'swaymsg "output * dpms off"'      \
-    resume 'swaymsg "output * dpms on"'            \
-    timeout 600 'systemctl suspend-then-hibernate' \
-    resume 'swaymsg "output * dpms on"'            \
-    lock 'swaylock --daemonize; sleep 1'           \
-    before-sleep 'swaylock --daemonize; sleep 1'   \
-    &
-
 
 {% endif %}
 
