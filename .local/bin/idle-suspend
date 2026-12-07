@@ -1,6 +1,8 @@
 #!/bin/sh
 # Run by swayidle. Keeps trying while a logind sleep lock (systemd-inhibit) is held;
 # swayidle kills it on resume.
-until systemctl suspend --check-inhibitors=yes; do
+# Usage: idle-suspend [suspend|hibernate]  (default suspend)
+action=${1:-suspend}
+until systemctl "$action" --check-inhibitors=yes; do
 	sleep 60
 done

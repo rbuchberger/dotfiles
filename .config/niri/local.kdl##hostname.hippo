@@ -1,0 +1,28 @@
+// hippo only. Edit local.kdl##hostname.hippo; local.kdl is a yadm alt link.
+// Carried over from hippo's sway local_config.
+
+input {
+    keyboard {
+        xkb {
+            layout "pl"
+            options "caps:super,shift:both_capslock"
+        }
+    }
+    touchpad {
+        tap
+        natural-scroll
+        drag true
+        middle-emulation
+        click-method "clickfinger"
+        scroll-method "two-finger"
+        scroll-factor 3.0
+        accel-profile "adaptive"
+        accel-speed 0.5
+        // No dwt: sway had disable-while-typing off.
+    }
+}
+
+binds {
+    XF86MonBrightnessUp   allow-when-locked=true { spawn "light" "-A" "5"; }
+    XF86MonBrightnessDown allow-when-locked=true { spawn "light" "-U" "5"; }
+}
