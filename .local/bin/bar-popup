@@ -1,0 +1,180 @@
+#!/usr/bin/env python3
+# Popups for waybar modules: bar-popup brightness | volume | outputs.
+# Waybar can't say where a module is, so this covers the screen (bar included) with a
+# transparent overlay and puts the popup above wherever the pointer is.
+# Closes on Escape or a click outside it.
+import json
+import os
+import subprocess
+import sys
+
+import gi
+
+gi.require_version("GLibUnix", "2.0")
+gi.require_version("Gdk", "3.0")
+gi.require_version("Gtk", "3.0")
+gi.require_version("GtkLayerShell", "0.1")
+from gi.repository import Gdk, GLib, GLibUnix, Gtk, GtkLayerShell
+
+BACKLIGHT = os.path.expanduser("~/.config/waybar/backlight.nu")
+BAR_HEIGHT = 40  # "height" in ~/.config/waybar/config
+LOCK_PATH = os.path.join(os.environ["XDG_RUNTIME_DIR"], "bar-popup.pid")
+SINK = "@DEFAULT_AUDIO_SINK@"
+
+
+def close_running():
+    try:
+        with open(LOCK_PATH) as lock:
+            os.kill(int(lock.read()), 15)
+        return True
+    except (FileNotFoundError, ProcessLookupError, ValueError):
+        return False
+
+
+def read_output(command):
+    return subprocess.run(command, capture_output=True, text=True, check=True).stdout
+
+
+def build_slider(current, set_command):
+    pending = None
+    writer = None
+
+    # One write at a time, always of the latest value; DDC queues up badly otherwise.
+    def apply_pending():
+        nonlocal pending, writer
+        if writer is not None and writer.poll() is None:
+            return True
+        if pending is None:
+            return False
+        writer = subprocess.Popen(set_command(pending))
+        pending = None
+        return True
+
+    def on_change(scale):
+        nonlocal pending
+        start_timer = pending is None
+        pending = int(scale.get_value())
+        if start_timer:
+            GLib.timeout_add(100, apply_pending)
+
+    def flush():
+        if writer is not None:
+            writer.wait()
+        if pending is not None:
+            subprocess.run(set_command(pending))
+
+    scale = Gtk.Scale.new_with_range(Gtk.Orientation.VERTICAL, 0, 100, 1)
+    scale.set_inverted(True)
+    scale.set_value(current)
+    scale.set_size_request(-1, 250)
+    scale.connect("value-changed", on_change)
+    return scale, flush
+
+
+def build_brightness():
+    current = int(read_output(["nu", BACKLIGHT, "get"]))
+    scale, flush = build_slider(current, lambda value: ["nu", BACKLIGHT, "set", str(max(value, 1))])
+    scale.get_adjustment().set_lower(1)
+    return scale, flush
+
+
+def build_volume():
+    # "Volume: 0.45" or "Volume: 0.45 [MUTED]"
+    words = read_output(["wpctl", "get-volume", SINK]).split()
+    scale, flush = build_slider(
+        round(float(words[1]) * 100),
+        lambda value: ["wpctl", "set-volume", SINK, f"{value}%"],
+    )
+    mute = Gtk.ToggleButton(label="Mute")
+    mute.set_active("[MUTED]" in words)
+    mute.connect("toggled", lambda button: subprocess.run(["wpctl", "set-mute", SINK, str(int(button.get_active()))]))
+    column = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=8)
+    column.pack_start(scale, True, True, 0)
+    column.pack_start(mute, False, False, 0)
+    return column, flush
+
+
+# Virtual sinks (easyeffects) are left out, as easyswitch did.
+def build_outputs():
+    sinks = json.loads(read_output(["pactl", "--format=json", "list", "sinks"]))
+    default = read_output(["pactl", "get-default-sink"]).strip()
+
+    def on_toggle(button, name):
+        if not button.get_active():
+            return
+        subprocess.run(["pactl", "set-default-sink", name])
+        Gtk.main_quit()
+
+    column = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=4)
+    group = None
+    for sink in sinks:
+        if sink["properties"].get("node.virtual") == "true":
+            continue
+        button = Gtk.RadioButton.new_with_label_from_widget(group, sink["description"])
+        group = group or button
+        button.set_active(sink["name"] == default)
+        button.connect("toggled", on_toggle, sink["name"])
+        column.pack_start(button, False, False, 0)
+    return column, lambda: None
+
+
+builders = {"brightness": build_brightness, "volume": build_volume, "outputs": build_outputs}
+if len(sys.argv) != 2 or sys.argv[1] not in builders:
+    sys.exit(f"usage: bar-popup {' | '.join(builders)}")
+if close_running():
+    sys.exit()
+with open(LOCK_PATH, "w") as lock:
+    lock.write(str(os.getpid()))
+
+content, flush = builders[sys.argv[1]]()
+
+
+def place_popup(_window, event):
+    if box.get_visible():
+        return
+    box.show()  # hidden widgets measure 0x0
+    width = box.get_preferred_width().natural_width
+    height = box.get_preferred_height().natural_height
+    x = min(max(int(event.x) - width // 2, 0), window.get_allocated_width() - width)
+    y = window.get_allocated_height() - BAR_HEIGHT - height
+    layout.move(box, x, y)
+
+
+def on_key(_window, event):
+    if event.keyval == Gdk.KEY_Escape:
+        Gtk.main_quit()
+
+
+window = Gtk.Window()
+window.set_visual(window.get_screen().get_rgba_visual())
+window.set_app_paintable(True)
+GtkLayerShell.init_for_window(window)
+GtkLayerShell.set_layer(window, GtkLayerShell.Layer.OVERLAY)
+for edge in (GtkLayerShell.Edge.TOP, GtkLayerShell.Edge.BOTTOM, GtkLayerShell.Edge.LEFT, GtkLayerShell.Edge.RIGHT):
+    GtkLayerShell.set_anchor(window, edge, True)
+GtkLayerShell.set_exclusive_zone(window, -1)
+GtkLayerShell.set_keyboard_mode(window, GtkLayerShell.KeyboardMode.EXCLUSIVE)
+
+box = Gtk.Box()
+box.get_style_context().add_class("background")
+box.set_border_width(12)
+box.add(content)
+content.show_all()
+
+layout = Gtk.Fixed()
+layout.put(box, 0, 0)
+window.add(layout)
+window.add_events(Gdk.EventMask.POINTER_MOTION_MASK | Gdk.EventMask.ENTER_NOTIFY_MASK)
+window.connect("enter-notify-event", place_popup)
+window.connect("motion-notify-event", place_popup)
+window.connect("button-press-event", lambda _window, _event: Gtk.main_quit())
+window.connect("key-press-event", on_key)
+window.connect("destroy", Gtk.main_quit)
+layout.show()
+window.show()
+GLibUnix.signal_add(GLib.PRIORITY_DEFAULT, 15, Gtk.main_quit)
+try:
+    Gtk.main()
+finally:
+    os.remove(LOCK_PATH)
+    flush()

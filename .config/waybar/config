@@ -153,14 +153,12 @@
     "exec": "nu ~/.config/waybar/backlight.nu",
     "return-type": "json",
     "interval": 30,
+    "signal": 10,
     "format": "{percentage}% {icon}",
-    "on-scroll-up": "nu ~/.config/waybar/backlight.nu up 10",
-    "on-scroll-down": "nu ~/.config/waybar/backlight.nu down 10",
-    "on-click": "nu ~/.config/waybar/backlight.nu set 100",
-    "on-click-right": "nu ~/.config/waybar/backlight.nu set 20",
+    "on-click": "~/.local/bin/bar-popup brightness",
     "format-icons": [
-      "",
-      ""
+      "\uf111",
+      "\uf185"
     ],
     "tooltip": false
   },
@@ -214,9 +212,9 @@
         ""
       ]
     },
-    "on-click": "pulsemixer --toggle-mute",
+    "on-click": "~/.local/bin/bar-popup volume",
     "on-click-middle": "pavucontrol",
-    "on-click-right": "~/.local/share/cargo/bin/easyswitch audiosink next"
+    "on-click-right": "~/.local/bin/bar-popup outputs"
   }, 
 
   "custom/easyswitch": {
