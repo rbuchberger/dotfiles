@@ -3,6 +3,8 @@
 [Service]
 ExecStart=
 ExecStart=/usr/bin/swayidle -w \
+  timeout 470 'nu %h/.config/waybar/backlight.nu dim' \
+  resume 'nu %h/.config/waybar/backlight.nu restore' \
   timeout 500 'swaymsg "output * power off"' \
   resume 'swaymsg "output * power on"' \
   timeout 1200 '%h/.local/bin/idle-suspend hibernate' \

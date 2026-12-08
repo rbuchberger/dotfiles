@@ -5,6 +5,8 @@ After=wayland-session@niri.desktop.target
 
 [Service]
 ExecStart=/usr/bin/swayidle -w \
+  timeout 470 'nu %h/.config/waybar/backlight.nu dim' \
+  resume 'nu %h/.config/waybar/backlight.nu restore' \
   timeout 500 'niri msg action power-off-monitors' \
   timeout 1200 '%h/.local/bin/idle-suspend' \
   resume 'pkill --exact idle-suspend'

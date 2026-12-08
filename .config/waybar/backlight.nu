@@ -8,6 +8,10 @@ def panel [] {
     glob /sys/class/backlight/* | get 0?
 }
 
+def saved_path [] {
+    $"($env.XDG_RUNTIME_DIR)/backlight-before-dim"
+}
+
 def read_percent [] {
     let panel = panel
     if $panel != null {
@@ -39,4 +43,26 @@ def "main get" [] {
 
 def "main set" [percent: int] {
     write_percent $percent
+}
+
+# For swayidle: dim before the screens go off, put it back on input.
+def "main dim" [] {
+    if not (saved_path | path exists) {
+        read_percent | save (saved_path)
+    }
+    write_percent 1
+}
+
+# The monitor may still be waking from power-off, so DDC can fail for a few seconds.
+def "main restore" [] {
+    if not (saved_path | path exists) { return }
+    let percent = open (saved_path) | into int
+    for attempt in 1..10 {
+        let written = try { write_percent $percent; true } catch { false }
+        if $written {
+            rm (saved_path)
+            return
+        }
+        sleep 1sec
+    }
 }
