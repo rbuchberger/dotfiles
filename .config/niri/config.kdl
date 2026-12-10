@@ -177,7 +177,8 @@ layout {
         // - CSS-like notation: "rgb(255, 127, 0)", rgba(), hsl() and a few others.
 
         // Color of the ring on the active monitor.
-        active-color "#7fc8ff"
+        // active-color "#7fc8ff"
+        active-color "#E9B143"
 
         // Color of the ring on inactive monitors.
         //
@@ -203,9 +204,17 @@ layout {
 
     // Shows the windows of a tabbed column (Mod+S). Without explicit colours it
     // follows the focus ring, which is off.
+    // Styled as a thick left border: attached to the window (gap -1 overlaps the
+    // 1px border), full window height, split into one segment per tab.
     tab-indicator {
-        active-color "#fabd2f"
-        inactive-color "#45403d"
+        gap -5
+        width 10
+        length total-proportion=0.5
+        place-within-column
+        gaps-between-tabs 6
+        corner-radius 1
+        active-color "#E9B143"
+        inactive-color "#E2CCA9"
         urgent-color "#fb4934"
     }
 
