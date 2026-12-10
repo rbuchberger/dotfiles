@@ -25,6 +25,10 @@ map("t", "<A-l>", "<C-\\><C-n><C-w>l", { noremap = true })
 -- map("t", "<A-ESC>", "<ESC>", { noremap = true })
 -- map("t", "<ESC>", "<C-\\><C-n>", { noremap = true })
 map("i", "jk", "<ESC>", { noremap = true })
+-- Stands in for the default <C-l> (taken by sibling-swap/Treewalker): :help mcursor-clear
+map("n", "<A-q>", function()
+	vim.api.nvim_buf_clear_namespace(0, vim.api.nvim_create_namespace("nvim.multicursor"), 0, -1)
+end, { desc = "Clear multicursors" })
 
 -- Enable mouse support if available
 if vim.fn.has("mouse") == 1 then
