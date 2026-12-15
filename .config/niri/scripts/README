@@ -1,0 +1,4 @@
+Vendored from https://github.com/heyoeyo/niri_tweaks at commit 9af8236 (2026-12-15).
+No install step upstream; re-copy to update.
+Local patch: keybind parser splits on the first "{" only and strips the trailing "; }",
+so commands containing braces or semicolons parse.
