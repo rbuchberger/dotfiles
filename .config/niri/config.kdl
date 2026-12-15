@@ -350,6 +350,18 @@ window-rule {
   }
 }
 
+// Blur behind fuzzel. Radius matches fuzzel.ini.
+layer-rule {
+    match namespace="^launcher$"
+    geometry-corner-radius 6
+    opacity 1.0
+
+    background-effect {
+        blur true
+        xray false
+    }
+}
+
 // Lift the focused window: longer, softer shadow than the 4px default.
 window-rule {
     match is-active=true
@@ -458,18 +470,17 @@ binds {
     Mod+Tab hotkey-overlay-title="Search windows" { spawn-sh "python3 ~/.config/niri/scripts/niri_search_window.py"; }
 
     // Programs
-    Mod+Return hotkey-overlay-title=null{ spawn "kitty"; }
-    Mod+D hotkey-overlay-title=null{ spawn "fuzzel"; }
+    Mod+Return hotkey-overlay-title="Terminal (kitty)" { spawn "kitty"; }
+    Mod+D hotkey-overlay-title="Launcher" { spawn "fuzzel"; }
     Mod+Ctrl+D hotkey-overlay-title="Start Menu" { spawn "nwg-menu"; }
-    Mod+Apostrophe hotkey-overlay-title=null{ spawn "firefox"; }
-    Mod+Semicolon hotkey-overlay-title=null{ spawn "qutebrowser"; }
+    Mod+Apostrophe hotkey-overlay-title="Firefox"{ spawn "firefox"; }
 
-    Mod+P hotkey-overlay-title=null{ spawn-sh "rbw-menu password | wtype -"; }
-    Mod+U hotkey-overlay-title=null{ spawn-sh "rbw-menu username | wtype -"; }
-    Mod+O hotkey-overlay-title=null{ spawn-sh "rbw-menu code | wtype -"; }
-    Mod+Ctrl+P hotkey-overlay-title=null{ spawn-sh "rbw-menu password | wl-copy --sensitive"; }
-    Mod+Ctrl+U hotkey-overlay-title=null{ spawn-sh "rbw-menu username | wl-copy --sensitive"; }
-    Mod+Ctrl+O hotkey-overlay-title=null{ spawn-sh "rbw-menu code | wl-copy --sensitive"; }
+    Mod+P hotkey-overlay-title="Type a password" { spawn-sh "rbw-menu password | wtype -"; }
+    Mod+U hotkey-overlay-title="Type a username" { spawn-sh "rbw-menu username | wtype -"; }
+    Mod+O hotkey-overlay-title="Type an OTP" { spawn-sh "rbw-menu code | wtype -"; }
+    Mod+Ctrl+P hotkey-overlay-title="Copy a password" { spawn-sh "rbw-menu password | wl-copy --sensitive"; }
+    Mod+Ctrl+U hotkey-overlay-title="Copy a username" { spawn-sh "rbw-menu username | wl-copy --sensitive"; }
+    Mod+Ctrl+O hotkey-overlay-title="Copy an OTP" { spawn-sh "rbw-menu code | wl-copy --sensitive"; }
     // Unlock the yubikey for git signing.
     Mod+Ctrl+G hotkey-overlay-title="Unlock yubikey for git signing" { spawn-sh "echo 'hi' | gpg --clearsign '-' && notify-send 'Unlocked' || notify-send 'Error unlocking key'"; }
 
@@ -508,50 +519,50 @@ binds {
     Mod+Ctrl+Page_Down hotkey-overlay-title="Brightness min" { spawn "~/.config/waybar/backlight.nu" "set" "0"; }
 
     // System
-    Mod+Up    hotkey-overlay-title=null{ power-on-monitors; }
-    Mod+Down  hotkey-overlay-title=null{ power-off-monitors; }
+    Mod+Up    hotkey-overlay-title="Monitor on" { power-on-monitors; }
+    Mod+Down  hotkey-overlay-title="Monitor off" { power-off-monitors; }
     Mod+Left  hotkey-overlay-title="Exit niri (no confirmation)" { quit skip-confirmation=true; }
     Mod+Ctrl+Left  hotkey-overlay-title="Hibernate" { spawn "sh" "-c" "sleep 1 && systemctl hibernate"; }
     Mod+Alt+L hotkey-overlay-title="Lock screen" { spawn "~/.local/bin/lock-blurred"; }
     Mod+Ctrl+Right hotkey-overlay-title="Suspend" { spawn "sh" "-c" "sleep 1 && systemctl suspend"; }
     Mod+Ctrl+Down  hotkey-overlay-title="Shut down" { spawn "shutdown" "now"; }
     Mod+Ctrl+Up    hotkey-overlay-title="Reboot" { spawn "reboot"; }
-    Mod+BackSpace hotkey-overlay-title=null{ spawn "makoctl" "dismiss"; }
+    Mod+BackSpace hotkey-overlay-title="Dismiss notification" { spawn "makoctl" "dismiss"; }
     // The quit action will show a confirmation dialog to avoid accidental exits.
     Mod+Shift+E { quit; }
     Ctrl+Alt+Delete { quit; }
 
     // Open/close the Overview: a zoomed-out view of workspaces and windows.
     // Mod+O is taken by rbw; the top-left hot corner also opens it.
-    Mod+Backslash repeat=false hotkey-overlay-title=null{ toggle-overview; }
+    Mod+Backslash repeat=false hotkey-overlay-title="Toggle Overview" { toggle-overview; }
 
-    Mod+X repeat=false hotkey-overlay-title=null{ close-window; }
+    Mod+X repeat=false hotkey-overlay-title="Close current window" { close-window; }
 
     // Focus and move. J/K stay inside the column.
-    Mod+H hotkey-overlay-title=null    { focus-column-left; }
-    Mod+J hotkey-overlay-title=null    { focus-window-down; }
-    Mod+K hotkey-overlay-title=null    { focus-window-up; }
-    Mod+L hotkey-overlay-title=null    { focus-column-right; }
+    Mod+H     { focus-column-left; }
+    Mod+J     { focus-window-down; }
+    Mod+K     { focus-window-up; }
+    Mod+L     { focus-column-right; }
 
-    Mod+Ctrl+H hotkey-overlay-title=null    { move-column-left; }
-    Mod+Ctrl+J hotkey-overlay-title=null    { move-window-down; }
-    Mod+Ctrl+K hotkey-overlay-title=null    { move-window-up; }
-    Mod+Ctrl+L hotkey-overlay-title=null    { move-column-right; }
+    Mod+Ctrl+H { move-column-left; }
+    Mod+Ctrl+J { move-window-down; }
+    Mod+Ctrl+K { move-window-up; }
+    Mod+Ctrl+L { move-column-right; }
 
-    Mod+Home hotkey-overlay-title=null { focus-column-first; }
-    Mod+End hotkey-overlay-title=null { focus-column-last; }
-    Mod+Ctrl+Home hotkey-overlay-title=null { move-column-to-first; }
-    Mod+Ctrl+End hotkey-overlay-title=null { move-column-to-last; }
+    Mod+Home  { focus-column-first; }
+    Mod+End  { focus-column-last; }
+    Mod+Ctrl+Home  { move-column-to-first; }
+    Mod+Ctrl+End  { move-column-to-last; }
 
-    Mod+Shift+H hotkey-overlay-title=null    { focus-monitor-left; }
-    Mod+Shift+J hotkey-overlay-title=null    { focus-monitor-down; }
-    Mod+Shift+K hotkey-overlay-title=null    { focus-monitor-up; }
-    Mod+Shift+L hotkey-overlay-title=null    { focus-monitor-right; }
+    Mod+Shift+H     { focus-monitor-left; }
+    Mod+Shift+J     { focus-monitor-down; }
+    Mod+Shift+K     { focus-monitor-up; }
+    Mod+Shift+L     { focus-monitor-right; }
 
-    Mod+Shift+Ctrl+H hotkey-overlay-title=null    { move-column-to-monitor-left; }
-    Mod+Shift+Ctrl+J hotkey-overlay-title=null    { move-column-to-monitor-down; }
-    Mod+Shift+Ctrl+K hotkey-overlay-title=null    { move-column-to-monitor-up; }
-    Mod+Shift+Ctrl+L hotkey-overlay-title=null    { move-column-to-monitor-right; }
+    Mod+Shift+Ctrl+H     { move-column-to-monitor-left; }
+    Mod+Shift+Ctrl+J     { move-column-to-monitor-down; }
+    Mod+Shift+Ctrl+K     { move-column-to-monitor-up; }
+    Mod+Shift+Ctrl+L     { move-column-to-monitor-right; }
 
     // You can bind mouse wheel scroll ticks using the following syntax.
     // These binds will change direction based on the natural-scroll setting.
@@ -559,10 +570,10 @@ binds {
     // To avoid scrolling through workspaces really fast, you can use
     // the cooldown-ms property. The bind will be rate-limited to this value.
     // You can set a cooldown on any bind, but it's most useful for the wheel.
-    Mod+WheelScrollDown      hotkey-overlay-title=null cooldown-ms=150 { focus-workspace-down; }
-    Mod+WheelScrollUp        hotkey-overlay-title=null cooldown-ms=150 { focus-workspace-up; }
-    Mod+Ctrl+WheelScrollDown hotkey-overlay-title=null cooldown-ms=150 { move-column-to-workspace-down; }
-    Mod+Ctrl+WheelScrollUp   hotkey-overlay-title=null cooldown-ms=150 { move-column-to-workspace-up; }
+    Mod+WheelScrollDown       cooldown-ms=150 { focus-workspace-down; }
+    Mod+WheelScrollUp         cooldown-ms=150 { focus-workspace-up; }
+    Mod+Ctrl+WheelScrollDown  cooldown-ms=150 { move-column-to-workspace-down; }
+    Mod+Ctrl+WheelScrollUp    cooldown-ms=150 { move-column-to-workspace-up; }
 
     Mod+WheelScrollRight      { focus-column-right; }
     Mod+WheelScrollLeft       { focus-column-left; }
@@ -601,12 +612,12 @@ binds {
     // The following binds move the focused window in and out of a column.
     // If the window is alone, they will consume it into the nearby column to the side.
     // If the window is already in a column, they will expel it out.
-    Mod+BracketLeft  hotkey-overlay-title=null{ consume-or-expel-window-left; }
-    Mod+BracketRight hotkey-overlay-title=null{ consume-or-expel-window-right; }
+    Mod+BracketLeft  { consume-or-expel-window-left; }
+    Mod+BracketRight { consume-or-expel-window-right; }
 
     // Column width, replacing sway's gaps trick.
-    Mod+Comma  hotkey-overlay-title=null{ set-column-width "-10%"; }
-    Mod+Period hotkey-overlay-title=null{ set-column-width "+10%"; }
+    Mod+Comma  { set-column-width "-10%"; }
+    Mod+Period { set-column-width "+10%"; }
 
     // Cycle through widths set in preset-column-widths.
     Mod+R { switch-preset-column-width; }
@@ -632,13 +643,13 @@ binds {
     Mod+Equal { set-window-height "+10%"; }
 
     // Floating, as in sway.
-    Mod+Ctrl+Space hotkey-overlay-title=null{ toggle-window-floating; }
-    Mod+Space      hotkey-overlay-title=null{ switch-focus-between-floating-and-tiling; }
+    Mod+Ctrl+Space { toggle-window-floating; }
+    Mod+Space      { switch-focus-between-floating-and-tiling; }
 
     // Toggle tabbed column display mode.
     // Windows in this column will appear as vertical tabs,
     // rather than stacked on top of each other.
-    Mod+S hotkey-overlay-title=null{ toggle-column-tabbed-display; }
+    Mod+S { toggle-column-tabbed-display; }
 
     // Applications such as remote-desktop clients and software KVM switches may
     // request that niri stops processing the keyboard shortcuts defined here
