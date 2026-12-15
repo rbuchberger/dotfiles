@@ -1,8 +1,15 @@
 #!/bin/sh
-# Run by swayidle. Keeps trying while a logind sleep lock (systemd-inhibit) is held;
-# swayidle kills it on resume.
+# Run by swayidle on idle. Does nothing while a logind sleep lock (waybar toggle) is held.
 # Usage: idle-suspend [suspend|hibernate]  (default suspend)
 action=${1:-suspend}
-until systemctl "$action" --check-inhibitors=yes; do
-	sleep 60
-done
+
+# Right after a wake, swayidle can fire again before it sees input; don't sleep straight back.
+resumed=$(journalctl -b -q -t systemd-sleep -g 'returned from sleep' -n 1 -o short-unix | cut -d. -f1)
+if [ -n "$resumed" ] && [ $(($(date +%s) - resumed)) -lt 120 ]; then
+	logger -t idle-suspend "woke less than 120s ago, not suspending"
+	exit 0
+fi
+
+if ! systemctl "$action" --check-inhibitors=yes 2>/dev/null; then
+	logger -t idle-suspend "$action blocked by an inhibitor"
+fi
