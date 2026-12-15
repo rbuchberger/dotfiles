@@ -76,7 +76,7 @@ set $term kitty
 # set $menu 'bemenu-run --ignorecase --list 12 --prompt="Launch" --fn "Iosevka Aile 14" --tf="#da4939" --tb="#2b2b2b" --ff="#e6e1dc"--fb="5a647e" --nf="#e6e1dc" --nb="#2b2b2b" --hf="#a5c261" --hb="#5a647e" --sb="#5a647e" --sf="#a5c261"'
 # set $menu 'bemenu-run --ignorecase --list 12'
 # set $menu exec footclient --title="sway-launcher-desktop" sway-launcher-desktop
-set $menu sirula
+set $menu fuzzel
 
 
 # App specific tweaks
@@ -109,12 +109,12 @@ bindsym $mod+Return exec $term
 bindsym $mod+apostrophe exec firefox
 bindsym $mod+semicolon exec qutebrowser
 
-bindsym $mod+p exec rbw-menu password | wtype -
-bindsym $mod+u exec rbw-menu username | wtype -
-bindsym $mod+o exec rbw-menu code | wtype -
-bindsym $mod+ctrl+p exec rbw-menu password | wl-copy --sensitive
-bindsym $mod+ctrl+u exec rbw-menu username | wl-copy --sensitive
-bindsym $mod+ctrl+o exec rbw-menu code | wl-copy --sensitive
+bindsym $mod+p exec RBW_MENU_COMMAND='fuzzel -d --prompt "password: "' rbw-menu password | wtype -
+bindsym $mod+u exec RBW_MENU_COMMAND='fuzzel -d --prompt "username: "' rbw-menu username | wtype -
+bindsym $mod+o exec RBW_MENU_COMMAND='fuzzel -d --prompt "code: "' rbw-menu code | wtype -
+bindsym $mod+ctrl+p exec RBW_MENU_COMMAND='fuzzel -d --prompt "password: "' rbw-menu password | wl-copy --sensitive
+bindsym $mod+ctrl+u exec RBW_MENU_COMMAND='fuzzel -d --prompt "username: "' rbw-menu username | wl-copy --sensitive
+bindsym $mod+ctrl+o exec RBW_MENU_COMMAND='fuzzel -d --prompt "code: "' rbw-menu code | wl-copy --sensitive
 # Unlock yubikye for git signing
 bindsym $mod+ctrl+g exec echo 'hi' | gpg --clearsign '-' && notify-send 'Unlocked' || notify-send 'Error unlocking key'
 
