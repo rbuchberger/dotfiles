@@ -66,6 +66,8 @@ window#waybar {
 #custom-room-lights,
 #custom-email,
 #custom-music,
+#custom-visualizer-output,
+#custom-visualizer-input,
 #custom-easyswitch,
 #custom-timewarrior,
 #custom-switch-user {
@@ -167,4 +169,17 @@ window#waybar {
 #custom-menu {
   font-size: 18px;
   color: #fabd2f;
+}
+
+#custom-visualizer-output.on {
+  color: #8ec07c;
+}
+
+#custom-visualizer-input.on {
+  color: #fe8019;
+}
+
+#custom-visualizer-output.off,
+#custom-visualizer-input.off {
+  color: #928374;
 }

@@ -17,6 +17,8 @@
   ],
   "modules-right": [
     "custom/music",
+    "custom/visualizer-input",
+    "custom/visualizer-output",
     "wireplumber",
     "battery",
     "custom/backlight",
@@ -51,6 +53,20 @@
     "on-click-middle": "playerctl previous",
     "on-scroll-up": "playerctl position +10",
     "on-scroll-down": "playerctl position -10",
+    "tooltip": false
+  },
+  "custom/visualizer-output": {
+    "exec": "~/.config/waybar/visualizer.py output",
+    "return-type": "json",
+    "restart-interval": 5,
+    "on-click": "~/.config/waybar/visualizer.py output toggle",
+    "tooltip": false
+  },
+  "custom/visualizer-input": {
+    "exec": "~/.config/waybar/visualizer.py input",
+    "return-type": "json",
+    "restart-interval": 5,
+    "on-click": "~/.config/waybar/visualizer.py input toggle",
     "tooltip": false
   },
   "sway/window": {
