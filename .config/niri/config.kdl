@@ -435,16 +435,6 @@ window-rule {
     clip-to-geometry true
 }
 
-workspace "1"
-workspace "2"
-workspace "3"
-workspace "4"
-workspace "5"
-workspace "6"
-workspace "7"
-workspace "8"
-workspace "9"
-workspace "10"
 
 // rbw-menu evals this, so $query expands to password/username/code there.
 environment {
@@ -538,15 +528,15 @@ binds {
 
     Mod+X repeat=false hotkey-overlay-title="Close current window" { close-window; }
 
-    // Focus and move. J/K stay inside the column.
+    // Focus and move. J/K go through the column, then on to the next workspace.
     Mod+H     { focus-column-left; }
-    Mod+J     { focus-window-down; }
-    Mod+K     { focus-window-up; }
+    Mod+J     { focus-window-or-workspace-down; }
+    Mod+K     { focus-window-or-workspace-up; }
     Mod+L     { focus-column-right; }
 
     Mod+Ctrl+H { move-column-left; }
-    Mod+Ctrl+J { move-window-down; }
-    Mod+Ctrl+K { move-window-up; }
+    Mod+Ctrl+J { move-window-down-or-to-workspace-down; }
+    Mod+Ctrl+K { move-window-up-or-to-workspace-up; }
     Mod+Ctrl+L { move-column-right; }
 
     Mod+Home  { focus-column-first; }
@@ -587,27 +577,27 @@ binds {
     Mod+Ctrl+Shift+WheelScrollDown { move-column-right; }
     Mod+Ctrl+Shift+WheelScrollUp   { move-column-left; }
 
-    // Named workspaces 1-10 (declared above the binds) always exist, as in sway.
-    Mod+1 { focus-workspace "1"; }
-    Mod+2 { focus-workspace "2"; }
-    Mod+3 { focus-workspace "3"; }
-    Mod+4 { focus-workspace "4"; }
-    Mod+5 { focus-workspace "5"; }
-    Mod+6 { focus-workspace "6"; }
-    Mod+7 { focus-workspace "7"; }
-    Mod+8 { focus-workspace "8"; }
-    Mod+9 { focus-workspace "9"; }
-    Mod+0 { focus-workspace "10"; }
-    Mod+Ctrl+1 { move-column-to-workspace "1" focus=false; }
-    Mod+Ctrl+2 { move-column-to-workspace "2" focus=false; }
-    Mod+Ctrl+3 { move-column-to-workspace "3" focus=false; }
-    Mod+Ctrl+4 { move-column-to-workspace "4" focus=false; }
-    Mod+Ctrl+5 { move-column-to-workspace "5" focus=false; }
-    Mod+Ctrl+6 { move-column-to-workspace "6" focus=false; }
-    Mod+Ctrl+7 { move-column-to-workspace "7" focus=false; }
-    Mod+Ctrl+8 { move-column-to-workspace "8" focus=false; }
-    Mod+Ctrl+9 { move-column-to-workspace "9" focus=false; }
-    Mod+Ctrl+0 { move-column-to-workspace "10" focus=false; }
+    // Workspaces by index. niri drops empty ones, so the numbers shift as they empty.
+    Mod+1 { focus-workspace 1; }
+    Mod+2 { focus-workspace 2; }
+    Mod+3 { focus-workspace 3; }
+    Mod+4 { focus-workspace 4; }
+    Mod+5 { focus-workspace 5; }
+    Mod+6 { focus-workspace 6; }
+    Mod+7 { focus-workspace 7; }
+    Mod+8 { focus-workspace 8; }
+    Mod+9 { focus-workspace 9; }
+    Mod+0 { focus-workspace 10; }
+    Mod+Ctrl+1 { move-column-to-workspace 1 focus=false; }
+    Mod+Ctrl+2 { move-column-to-workspace 2 focus=false; }
+    Mod+Ctrl+3 { move-column-to-workspace 3 focus=false; }
+    Mod+Ctrl+4 { move-column-to-workspace 4 focus=false; }
+    Mod+Ctrl+5 { move-column-to-workspace 5 focus=false; }
+    Mod+Ctrl+6 { move-column-to-workspace 6 focus=false; }
+    Mod+Ctrl+7 { move-column-to-workspace 7 focus=false; }
+    Mod+Ctrl+8 { move-column-to-workspace 8 focus=false; }
+    Mod+Ctrl+9 { move-column-to-workspace 9 focus=false; }
+    Mod+Ctrl+0 { move-column-to-workspace 10 focus=false; }
 
     // The following binds move the focused window in and out of a column.
     // If the window is alone, they will consume it into the nearby column to the side.
