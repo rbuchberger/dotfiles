@@ -1,0 +1,194 @@
+# Port of ~/.config/waybar/config. The audio visualizer and DDC brightness still use the
+# scripts in ~/.config/waybar.
+
+name = "main"
+position = "bottom"
+height = 40
+anchor_to_edges = true
+popup_autohide = true
+
+[ironvar_defaults]
+brightness = ""
+visualizer_input = "false"
+
+# --- left ---
+
+[[start]]
+type = "custom"
+name = "menu"
+[[start.bar]]
+type = "button"
+label = "\uf303"
+on_click = "!nwg-menu -k -va bottom -ha left -term kitty -fm nemo -cmd-lock '/home/robert/.local/bin/lock-blurred' -cmd-logout 'uwsm stop' -cmd-restart 'systemctl reboot' -cmd-shutdown 'systemctl poweroff'"
+
+[[start]]
+type = "workspaces"
+sort = "index"
+
+# Idle inhibitor and sleep lock. Only one of the two sleep buttons shows at a time, so the
+# "on" one can have its own style.
+[[start]]
+type = "custom"
+name = "awake"
+[[start.bar]]
+type = "inhibit"
+durations = ["inf"]
+format_on = "<span color='#fb4934'>\uf06e</span>"
+format_off = "\uf070"
+[[start.bar]]
+type = "button"
+name = "sleep-on"
+label = "\uf0f4"
+show_if = "2000:systemctl --user is-active --quiet sleep-inhibit.service"
+transition_type = "none"
+on_click = "!systemctl --user stop sleep-inhibit.service"
+[[start.bar]]
+type = "button"
+name = "sleep-off"
+label = "\uf186"
+show_if = "2000:! systemctl --user is-active --quiet sleep-inhibit.service"
+transition_type = "none"
+on_click = "!systemctl --user start sleep-inhibit.service"
+
+[[start]]
+type = "custom"
+name = "niri-focus"
+show_if = "test -n \"$NIRI_SOCKET\""
+[[start.bar]]
+type = "button"
+label = "\uf053"
+on_click = "!niri msg action focus-column-left"
+[[start.bar]]
+type = "button"
+label = "\uf054"
+on_click = "!niri msg action focus-column-right"
+
+[[start]]
+type = "custom"
+name = "niri-window"
+show_if = "test -n \"$NIRI_SOCKET\""
+[[start.bar]]
+type = "button"
+name = "niri-close"
+label = "\uf00d"
+on_click = "!niri msg action close-window"
+[[start.bar]]
+type = "button"
+label = "\uf065"
+on_click = "!niri msg action maximize-column"
+[[start.bar]]
+type = "button"
+label = "\uf05b"
+on_click = "!niri msg action center-column"
+
+[[start]]
+type = "focused"
+show_icon = false
+
+# --- right ---
+
+[[end]]
+type = "music"
+format = "{artist} - {title}"
+on_click_right = "playerctl next"
+on_click_middle = "playerctl previous"
+on_scroll_up = "playerctl position 10+"
+on_scroll_down = "playerctl position 10-"
+[end.icons]
+# Shows what a click does, as now_playing did.
+play = "\uf04c"
+pause = "\uf04b"
+
+[[end]]
+type = "script"
+name = "visualizer-input"
+cmd = "~/.config/waybar/visualizer.py input pango"
+mode = "watch"
+show_if = "#visualizer_input"
+on_click_left = "~/.config/waybar/visualizer.py input toggle"
+
+[[end]]
+type = "script"
+name = "visualizer-output"
+cmd = "~/.config/waybar/visualizer.py output pango"
+mode = "watch"
+on_click_left = "~/.config/waybar/visualizer.py output toggle"
+
+# Click for the popup: device picker, per-app sliders.
+[[end]]
+type = "volume"
+name = "volume"
+format = "{name} {percentage}% {icon}"
+mute_format = "{name} {percentage}% {icon}"
+show_sources = false
+sink_slider_orientation = "horizontal"
+popup_orientation = "vertical"
+on_click_middle = "pavucontrol"
+on_scroll_up = "wpctl set-volume -l 1 @DEFAULT_AUDIO_SINK@ 2%+"
+on_scroll_down = "wpctl set-volume @DEFAULT_AUDIO_SINK@ 2%-"
+use_default_profiles = false
+[end.icons]
+volume = "\uf028"
+muted = "\uf466"
+[end.profiles.medium]
+when = 67
+icons.volume = "\uf027"
+[end.profiles.low]
+when = 33
+icons.volume = "\uf026"
+
+[[end]]
+type = "battery"
+show_if = "ls /sys/class/power_supply/ | grep --quiet '^BAT'"
+format = "{time_remaining}"
+use_default_profiles = false
+[end.profiles.critical]
+when = { percent = 15, charging = false }
+[end.profiles.warning]
+when = { percent = 30, charging = false }
+[end.profiles.discharging]
+when = { percent = 95, charging = false }
+[end.profiles.charging]
+when = { percent = 100, charging = true }
+format = "{percentage}%"
+
+# Built-in panel or external monitor over DDC, both through backlight.nu. Its sync command
+# sets the brightness variable, as does every change it makes.
+[[end]]
+type = "custom"
+name = "backlight"
+[[end.bar]]
+type = "button"
+label = "{{60000:nu ~/.config/waybar/backlight.nu sync}}#brightness% \uf185"
+on_click = "popup:toggle"
+[[end.popup]]
+type = "slider"
+length = 200
+show_label = false
+value = "30000:nu ~/.config/waybar/backlight.nu get"
+on_change = "!nu ~/.config/waybar/backlight.nu set ${0%.*}"
+
+[[end]]
+type = "sys_info"
+name = "memory"
+format = ["{memory_used#Gi:.2}/{memory_total#Gi:.2}GiB \uf2db"]
+interval = 5
+
+# network_manager needs NetworkManager; this machine uses systemd-networkd.
+[[end]]
+type = "label"
+name = "network"
+label = "{{30000:ip -4 -brief address show $(ip route show default | awk '{print $5; exit}') | awk '{print $3}' | cut -d/ -f1}} 󰈀"
+
+[[end]]
+type = "clock"
+name = "date"
+format = "%A, %B %d"
+
+[[end]]
+type = "clock"
+name = "time"
+format = "%H:%M"
+
+[[end]]
+type = "tray"

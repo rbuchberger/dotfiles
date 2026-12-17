@@ -1,0 +1,192 @@
+/* Port of ~/.config/waybar/style.css. */
+/* gruvbox-material, medium background, original foreground (as in neovim) */
+/* bg0    #282828   bg3    #45403d   bg5   #5a524c */
+/* fg0    #ebdbb2   grey1  #928374                  */
+/* red    #fb4934   orange #fe8019   yellow #fabd2f */
+/* green  #b8bb26   aqua   #8ec07c   blue   #83a598 */
+/* purple #d3869b   dark red #cc241d                */
+/* Corners are 6px everywhere, matching niri's geometry-corner-radius. */
+
+@define-color fg rgba(235, 219, 178, .9);
+@define-color pill rgba(69, 64, 61, .7);
+
+* {
+  font-family: "Iosevka Aile";
+  font-size: 13px;
+  font-weight: 400;
+}
+
+/* GTK's own theme gives buttons a background, border and padding */
+#bar button {
+  background: none;
+  border: none;
+  box-shadow: none;
+  min-height: 0;
+  min-width: 0;
+  outline: none;
+  padding: 0;
+}
+
+/* whole bar */
+.background {
+  background: rgba(20, 20, 20, .3);
+}
+
+#bar,
+#bar label {
+  color: @fg;
+}
+
+/* the window title; workspace buttons are .focused too */
+.focused:not(.item) {
+  margin: 0 30px 0 4px;
+}
+
+#bar .tray .item {
+  padding: 0 5px;
+}
+
+/* all pills; #bar so these beat the button reset above */
+#bar #menu,
+#bar .music,
+#bar #visualizer-input,
+#bar #visualizer-output,
+#bar .volume,
+#bar .battery,
+#bar #backlight,
+#bar #memory,
+#bar #network,
+#bar #date,
+#bar #time,
+#bar .tray {
+  background: @pill;
+  padding: 0 10px;
+  margin: 6px 8px;
+  border-radius: 6px;
+  box-shadow: 3px 3px 3px rgba(0, 0, 0, .8);
+}
+
+/* groups of buttons */
+.workspaces,
+#awake,
+#niri-focus {
+  background: #45403d;
+  margin: 6px 5px;
+  border-radius: 6px;
+  box-shadow: 4px 4px 4px rgba(0, 0, 0, .8);
+}
+
+#bar .workspaces .item {
+  background: #45403d;
+  border: 1px solid transparent;
+  border-radius: 6px;
+  padding: 0 7px;
+}
+
+#bar .workspaces .item label {
+  font-family: "Iosevka Aile Heavy";
+  color: #ebdbb2;
+}
+
+#bar .workspaces .item.focused {
+  background: #5a524c;
+  border: 1px solid #b8bb26;
+}
+
+#bar .workspaces .item.urgent label {
+  color: #fe8019;
+}
+
+/* idle inhibitor, sleep lock, focus left/right */
+#awake button,
+#niri-focus button {
+  border: 1px solid transparent;
+  border-radius: 6px;
+  padding: 0 9px;
+}
+
+#niri-focus button:hover {
+  background: #5a524c;
+}
+
+#sleep-on {
+  background: #cc241d;
+}
+
+/* window controls, left of the niri window title */
+#niri-window button {
+  padding: 0 4px;
+  margin: 6px 0 6px 2px;
+  border-radius: 6px;
+}
+
+#niri-close {
+  margin-left: 30px;
+}
+
+#niri-close:hover {
+  background: rgba(251, 73, 52, .7);
+}
+
+#niri-window button:hover {
+  background: rgba(69, 64, 61, .7);
+}
+
+#menu label {
+  font-size: 18px;
+  color: #fabd2f;
+}
+
+.battery.profile-discharging label {
+  color: #fabd2f;
+}
+
+.battery.profile-warning label,
+.battery.profile-critical label {
+  color: #fb4934;
+}
+
+/* popups */
+popover {
+  background: none;
+}
+
+popover contents {
+  background: #282828;
+  border: 1px solid #45403d;
+  border-radius: 6px;
+  padding: 12px;
+  box-shadow: 3px 3px 3px rgba(0, 0, 0, .8);
+}
+
+popover button {
+  background: #45403d;
+  border: none;
+  border-radius: 6px;
+  padding: 4px 8px;
+}
+
+popover button:hover {
+  background: #5a524c;
+}
+
+scale trough {
+  background: #45403d;
+  border-radius: 6px;
+  min-height: 6px;
+  min-width: 6px;
+}
+
+scale highlight {
+  background: #b8bb26;
+  border-radius: 6px;
+}
+
+scale slider {
+  background: #ebdbb2;
+  border: none;
+  border-radius: 50%;
+  min-height: 14px;
+  min-width: 14px;
+  margin: -5px;
+}
