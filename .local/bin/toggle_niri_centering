@@ -1,0 +1,16 @@
+#!/bin/sh
+# niri can't change layout options over IPC, so toggle a file that config.kdl includes.
+set -eu
+
+override="$HOME/.config/niri/no-centering.kdl"
+
+if [ -e "$override" ]; then
+    rm "$override"
+    state="on"
+else
+    echo 'layout { center-focused-column "never"; }' > "$override"
+    state="off"
+fi
+
+niri msg action load-config-file
+notify-send --expire-time 1500 --hint string:x-canonical-private-synchronous:niri-centering "Column centering $state"
