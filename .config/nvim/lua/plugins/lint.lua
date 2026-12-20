@@ -1,9 +1,12 @@
 -- local javascriptFormatters = { "prettierd" }
 -- local javascriptLinters = { "eslint" }
 
--- Mason prepends its bin to PATH, so a bare "sqruff" finds the real binary
--- rather than the wrapper supplying our postgres default.
-local sqruff = vim.fn.expand("~/.local/bin/sqruff")
+-- sqruff only reads .sqruff from its cwd, so pass the nearest one explicitly,
+-- falling back to the global config.
+local function find_sqruff_config(dir)
+	return vim.fs.find(".sqruff", { upward = true, path = dir })[1]
+		or vim.fn.expand("~/.config/sqruff/.sqruff")
+end
 
 return {
 	{
@@ -32,8 +35,6 @@ return {
 				args = { "--globals", "vim", "--" },
 			})
 
-			lint.linters.sqruff = vim.tbl_extend("force", lint.linters.sqruff, { cmd = sqruff })
-
 			vim.api.nvim_create_autocmd({ "BufEnter", "InsertLeave", "BufWritePost" }, {
 				callback = function(args)
 					local path = vim.api.nvim_buf_get_name(args.buf)
@@ -44,8 +45,8 @@ return {
 						names = { "sqruff", "squawk" }
 					end
 
-					-- sqruff reads config only from its cwd, so both this and conform
-					-- must anchor on the buffer for the wrapper to resolve the same one.
+					lint.linters.sqruff.args =
+						{ "--config", find_sqruff_config(dir), "lint", "--format=json", "-" }
 					lint.try_lint(names, { cwd = vim.fn.isdirectory(dir) == 1 and dir or nil })
 				end,
 			})
@@ -102,13 +103,12 @@ return {
 		},
 		formatters = {
 			sqruff = {
-				command = sqruff,
+				args = function(_, ctx)
+					return { "--config", find_sqruff_config(ctx.dirname), "fix", "$FILENAME" }
+				end,
 				-- sqruff fix writes the formatted file but still exits 1 if any
 				-- unfixable rule (AL06, LT05) is left over.
 				exit_codes = { 0, 1 },
-				cwd = function(_, ctx)
-					return ctx.dirname
-				end,
 			},
 			caddy_fmt = {
 				command = "caddy",

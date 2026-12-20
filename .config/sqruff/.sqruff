@@ -1,0 +1,14 @@
+[sqruff]
+dialect = postgres
+rules = all
+
+[sqruff:indentation]
+indent_unit = tab
+tab_space_size = 2
+
+[sqruff:rules:layout.long_lines]
+ignore_comment_lines = True
+ignore_comment_clauses = True
+
+[sqruff:rules:capitalisation.keywords]
+capitalisation_policy = upper
