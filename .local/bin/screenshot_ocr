@@ -3,7 +3,9 @@
 # clipboard.
 
 temp_image=$(mktemp --suffix '.png')
-grim -g "$(slurp)" "$temp_image"
+trap "rm $temp_image" EXIT
+
+grim -g "$(slurp)" "$temp_image" || exit 1
 
 # DPI of 120 seems to work OK for screenshots.
 text=$(tesseract "$temp_image" - --dpi 120 -l pol+deu)
@@ -11,5 +13,3 @@ text=$(tesseract "$temp_image" - --dpi 120 -l pol+deu)
 wl-copy $text
 
 notify-send 'OCR: ' "$text" --expire-time=60000 --category 'translation'
-
-rm $temp_image
