@@ -1,0 +1,75 @@
+/* Gruvbox dark, matched to kitty.conf (bg #282828, fg #ebdbb2). */
+
+:root {
+  color-scheme: dark;
+
+  /* The terminal chrome */
+  --mddog-bg: #282828;
+  --mddog-fg: #ebdbb2;
+  --mddog-fg-muted: #a89984;
+  --mddog-fg-bright: #fbf1c7;
+  --mddog-selection-bg: #45403d;
+  --mddog-bar-bg: #1d2021;
+  --mddog-border: #504945;
+  --mddog-skeleton: #3c3836;
+
+  /* The page */
+  --mddog-text: #ebdbb2;
+  --mddog-text-muted: #a89984;
+  --mddog-heading: #fbf1c7;
+  --mddog-heading-colors: #fe8019 #fabd2f #b8bb26 #8ec07c #83a598 #d3869b;
+  --mddog-link: #83a598;
+  --mddog-accent: #fe8019;
+  --mddog-code-bg: #3c3836;
+  --mddog-code-fg: #fabd2f;
+  --mddog-pre-bg: #1d2021;
+  --mddog-alt-bg: #32302f;
+  --mddog-rule: #504945;
+  --mddog-mark-bg: #79740e;
+  --mddog-match-bg: #fabd2f;
+  --mddog-match-current-bg: #fe8019;
+  --mddog-match-fg: #282828;
+  --mddog-match-current-fg: #282828;
+  --mddog-hint-bg: #fabd2f;
+  --mddog-hint-bg-end: #d79921;
+  --mddog-hint-border: #b57614;
+  --mddog-hint-fg: #282828;
+  --mddog-hint-fg-typed: #7c6f64;
+  --mddog-text-selection: #504945;
+  --mddog-alert-note: #83a598;
+  --mddog-alert-tip: #b8bb26;
+  --mddog-alert-important: #d3869b;
+  --mddog-alert-warning: #fabd2f;
+  --mddog-alert-caution: #fb4934;
+  --mddog-alert-note-bar: #458588;
+  --mddog-alert-tip-bar: #98971a;
+  --mddog-alert-important-bar: #b16286;
+  --mddog-alert-warning-bar: #d79921;
+  --mddog-alert-caution-bar: #cc241d;
+  --mddog-diff-add-bg: #32361a;
+  --mddog-diff-del-bg: #3c1f1e;
+  --mddog-button-bg: #3c3836;
+
+  /* Code */
+  --mddog-pl-comment: #928374;
+  --mddog-pl-keyword: #fb4934;
+  --mddog-pl-string: #b8bb26;
+  --mddog-pl-constant: #d3869b;
+  --mddog-pl-entity: #fabd2f;
+  --mddog-pl-inserted: #b8bb26;
+  --mddog-pl-deleted: #fb4934;
+  --mddog-pl-variable: #83a598;
+  --mddog-pl-tag: #8ec07c;
+
+  /* Type */
+  --mddog-font-body: "Charter", serif;
+  --mddog-font-code: "Iosevka Slab", monospace;
+  --mddog-heading-scale: 2 1.5 1.25 1 0.875 0.85;
+  --mddog-heading-weight: 700 700 700 700 700 700;
+  --mddog-line-height: 1.5;
+  --mddog-code-size: 0.9;
+  --mddog-code-line-height: 1.4;
+
+  /* Layout */
+  --mddog-layout: github;
+}

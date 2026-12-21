@@ -1,0 +1,3 @@
+theme = "gruvbox-dark.css"
+# Page width in terminal cells. With Charter this lands close to 60 characters per line.
+max_width = 80
