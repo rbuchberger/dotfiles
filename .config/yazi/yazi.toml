@@ -1,7 +1,22 @@
 [plugin]
 prepend_previewers = [
-  { name = "*.md", run = "glow", mime="text/markdown" },
+  { url = "*.md", run = "mddog" },
+  { url = "*.markdown", run = "mddog" },
   # { mime = "audio/*",   run = "exifaudio"},
   # { mime = "{image,video}/*", run = "mediainfo"},
   # { mime = "application/subrip", run = "mediainfo"},
+]
+
+# mddog renders previews as images; yazi's defaults would shrink them.
+[preview]
+max_width = 4000
+max_height = 4000
+
+[opener]
+mddog = [{ run = "mdd %s", block = true, desc = "mddog", for = "unix" }]
+
+[open]
+prepend_rules = [
+  { url = "*.md", use = ["mddog", "edit"] },
+  { url = "*.markdown", use = ["mddog", "edit"] },
 ]
